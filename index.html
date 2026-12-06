@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chukotskiy — Изучение чукотского языка</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #ffffff;
+            /* <--- ВОТ ЭТА СТРОКА */
+            --muted: #64748b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #02111d 0%, #052b36 40%, #0d4f4f 70%, #147d6c 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-sizing: border-box;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0 0 14px 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #e2e8f0;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 16px;
+            background-color: #f8fafc;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .card {
+            text-align: center;
+            padding: 20px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .word-chukchi {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 12px 0 8px;
+            color: var(--primary);
+        }
+
+        .word-ru {
+            font-size: 18px;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .special-chars {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 14px 0;
+        }
+
+        .char-btn {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: #dbeafe;
+            color: var(--primary);
+            border: 1px solid #93c5fd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: center;
+            min-height: 22px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* Делаем заголовки и кнопки белыми для красоты */
+        .header-title,
+        .btn-outline,
+        .card-word {
+            color: #ffffff !important;
+        }
+
+        .btn-outline {
+            border-color: #ffffff !important;
+        }
+
+        /* Исправляем цвета текста в карточке и списке */
+        .card-translation {
+            color: #cccccc !important;
+            /* Светло-серый цвет для перевода */
+        }
+
+        .card-module,
+        .card-counter {
+            color: #a0aec0 !important;
+            /* Светлый цвет для мелкого текста */
+        }
+
+        /* Принудительно делаем большое слово и перевод видимыми */
+        .card-word,
+        #card-chukchi,
+        .chukchi-text {
+            color: #ffffff !important;
+            /* Белый цвет для чукотских слов */
+        }
+
+        /* Убираем черную обводку у кнопки, если она есть */
+        .btn-outline {
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+        }
+
+        /* Жестко фиксируем цвета */
+        #card-ru,
+        .card-ru {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        select,
+        select option {
+            color: #0f172a !important;
+            background-color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header-title">Chukotskiy PWA</div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-learn">📖 Карточки</button>
+            <button type="button" class="tab-btn" id="tab-test">✍️ Тренажер</button>
+        </div>
+
+        <select id="module-select">
+            <option value="all">Все модули (50 слов и фраз)</option>
+            <option value="1">Модуль 1. Приветствие и базовые фразы (1–12)</option>
+            <option value="2">Модуль 2. Семья и люди (13–24)</option>
+            <option value="3">Модуль 3. Природа, тундра и быт (25–40)</option>
+            <option value="4">Модуль 4. Счет от 1 до 10 (41–50)</option>
+        </select>
+
+        <div id="screen-learn">
+            <div class="card">
+                <div class="card-top">
+                    <span id="card-module">Модуль 1</span>
+                    <span id="card-counter">1 / 50</span>
+                </div>
+                <div class="word-chukchi" id="card-chukchi">Етти!</div>
+                <div class="word-ru" id="card-ru">Здравствуй! (Привет!)</div>
+                <button type="button" class="btn" id="btn-audio">🔊 Прослушать диктора</button>
+            </div>
+            <div class="nav-btns">
+                <button type="button" class="btn btn-outline" id="btn-prev">← Назад</button>
+                <button type="button" class="btn btn-outline" id="btn-next">Далее →</button>
+            </div>
+        </div>
+
+        <div id="screen-test" class="hidden">
+            <div class="card">
+                <div class="card-top">
+                    <span>Напишите перевод</span>
+                    <span id="test-counter">1 / 50</span>
+                </div>
+                <div class="word-ru" id="test-ru" style="margin-top: 10px; font-weight: bold;">Спасибо</div>
+                <input type="text" id="user-input" placeholder="Введите слово..." autocomplete="off">
+                <div class="special-chars">
+                    <button type="button" class="char-btn" data-char="ӄ">ӄ</button>
+                    <button type="button" class="char-btn" data-char="ӈ">ӈ</button>
+                    <button type="button" class="char-btn" data-char="ԓ">ԓ</button>
+                </div>
+                <button type="button" class="btn" id="btn-check">Проверить</button>
+                <div class="status" id="test-status"></div>
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-next-test">Следующее слово →</button>
+        </div>
+
+        <div class="footer-note">Прототип • Чукотский филиал СВФУ & ЧАНЦ</div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const fullDictionary = [
+                { id: 1, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Етти!", ru: "Здравствуй! (Привет!)", audio: "audio/01.mp3" },
+                { id: 2, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Еттык!", ru: "Здравствуйте!", audio: "audio/02.mp3" },
+                { id: 3, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Миӈкыри гынин вагыргын? / Миӈкыри гыт нытвайгыт?", ru: "Как дела? (Как живешь?)", audio: "audio/03.mp3" },
+                { id: 4, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Нымэԓӄин / нымэԓьэв", ru: "Хорошо", audio: "audio/04.mp3" },
+                { id: 5, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Э’ткиӈ / а’ткэвма", ru: "Плохо", audio: "audio/05.mp3" },
+                { id: 6, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Вэԓынкыӄун", ru: "Спасибо", audio: "audio/06.mp3" },
+                { id: 7, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Ивкэ …", ru: "Пожалуйста (просьба)", audio: "audio/07.mp3" },
+                { id: 8, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Ии", ru: "Да", audio: "audio/08.mp3" },
+                { id: 9, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Уйӈэ / этԓы", ru: "Нету / нет", audio: "audio/09.mp3" },
+                { id: 10, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Гынин нынны миӈкыри ваԓьын?", ru: "Как тебя зовут?", audio: "audio/10.mp3" },
+                { id: 11, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "Гымнин нынны …", ru: "Меня зовут...", audio: "audio/11.mp3" },
+                { id: 12, mod: "1", moduleName: "Модуль 1. Приветствие", chukchi: "А’тав !", ru: "До свидания!", audio: "audio/12.mp3" },
+                { id: 13, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "О’равэтԓьан", ru: "Человек", audio: "audio/13.mp3" },
+                { id: 14, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Ӄԓявыԓ", ru: "Мужчина", audio: "audio/14.mp3" },
+                { id: 15, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Ӈэвысӄэт", ru: "Женщина", audio: "audio/15.mp3" },
+                { id: 16, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Нэнэны", ru: "Ребенок", audio: "audio/16.mp3" },
+                { id: 17, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Ытԓя / ыммэмы", ru: "Мать / Мама", audio: "audio/17.mp3" },
+                { id: 18, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Ытԓыгын / Атэ", ru: "Отец / Папа", audio: "audio/18.mp3" },
+                { id: 19, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Эпэӄэй", ru: "Бабушка", audio: "audio/19.mp3" },
+                { id: 20, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Эпы", ru: "Дедушка", audio: "audio/20.mp3" },
+                { id: 21, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Ынъы(ынъэӄэй) / чакэ", ru: "Старший брат / сестра", audio: "audio/21.mp3" },
+                { id: 22, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Тумгытум", ru: "Друг / товарищ", audio: "audio/22.mp3" },
+                { id: 23, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Гым", ru: "Я", audio: "audio/23.mp3" },
+                { id: 24, mod: "2", moduleName: "Модуль 2. Семья и люди", chukchi: "Гыт", ru: "Ты", audio: "audio/24.mp3" },
+                { id: 25, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Эмнуӈ / Нутэнут", ru: "Тундра / земля", audio: "audio/25.mp3" },
+                { id: 26, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Аӈӄы", ru: "Море", audio: "audio/26.mp3" },
+                { id: 27, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ы’ԓьыԓ", ru: "Снег", audio: "audio/27.mp3" },
+                { id: 28, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Тинтин / Гиԓгиԓ", ru: "Лёд (пресный / морской)", audio: "audio/28.mp3" },
+                { id: 29, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Тиркытир", ru: "Солнце", audio: "audio/29.mp3" },
+                { id: 30, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Мимыԓ", ru: "Вода", audio: "audio/30.mp3" },
+                { id: 31, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Йынйын", ru: "Огонь", audio: "audio/31.mp3" },
+                { id: 32, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Кытыйгын", ru: "Ветер", audio: "audio/32.mp3" },
+                { id: 33, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ӄораӈы", ru: "Олень (домашний)", audio: "audio/33.mp3" },
+                { id: 34, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ы’ттъын", ru: "Собака", audio: "audio/34.mp3" },
+                { id: 35, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ръэв", ru: "Кит", audio: "audio/35.mp3" },
+                { id: 36, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Мэмыԓ", ru: "Нерпа", audio: "audio/36.mp3" },
+                { id: 37, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ыннээн", ru: "Рыба", audio: "audio/37.mp3" },
+                { id: 38, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Кэйӈын / Умӄы", ru: "Медведь (бурый / белый)", audio: "audio/38.mp3" },
+                { id: 39, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Ԓыгэран", ru: "Яранга", audio: "audio/39.mp3" },
+                { id: 40, mod: "3", moduleName: "Модуль 3. Природа и быт", chukchi: "Оргоор (орвыт)", ru: "Нарта (сани)", audio: "audio/40.mp3" },
+                { id: 41, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ыннэн", ru: "1 (Один)", audio: "audio/41.mp3" },
+                { id: 42, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ӈирэӄ", ru: "2 (Два)", audio: "audio/42.mp3" },
+                { id: 43, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ӈыроӄ", ru: "3 (Три)", audio: "audio/43.mp3" },
+                { id: 44, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ӈыраӄ", ru: "4 (Четыре)", audio: "audio/44.mp3" },
+                { id: 45, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Мытԓыӈэн", ru: "5 (Пять)", audio: "audio/45.mp3" },
+                { id: 46, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ыннанмытԓыӈэн", ru: "6 (Шесть)", audio: "audio/46.mp3" },
+                { id: 47, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ӈэръамытԓыӈэн", ru: "7 (Семь)", audio: "audio/47.mp3" },
+                { id: 48, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Амӈырооткэн", ru: "8 (Восемь)", audio: "audio/48.mp3" },
+                { id: 49, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Ӄонъачъынкэн", ru: "9 (Девять)", audio: "audio/49.mp3" },
+                { id: 50, mod: "4", moduleName: "Модуль 4. Счет", chukchi: "Мынгыткэн", ru: "10 (Десять)", audio: "audio/50.mp3" }
+            ];
+
+            let currentList = [...fullDictionary];
+            let currentIndex = 0;
+            let testIndex = 0;
+
+            function updateCard() {
+                const item = currentList[currentIndex];
+                document.getElementById('card-module').innerText = item.moduleName;
+                document.getElementById('card-counter').innerText = (currentIndex + 1) + " / " + currentList.length;
+                document.getElementById('card-chukchi').innerText = item.chukchi;
+                document.getElementById('card-ru').innerText = item.ru;
+            }
+
+            function loadTest() {
+                const item = currentList[testIndex];
+                document.getElementById('test-counter').innerText = (testIndex + 1) + " / " + currentList.length;
+                document.getElementById('test-ru').innerText = item.ru;
+                document.getElementById('user-input').value = '';
+                document.getElementById('test-status').innerText = '';
+            }
+
+            document.getElementById('module-select').addEventListener('change', function () {
+                const selected = this.value;
+                currentList = (selected === 'all') ? [...fullDictionary] : fullDictionary.filter(i => i.mod === selected);
+                currentIndex = 0;
+                testIndex = 0;
+                updateCard();
+                loadTest();
+            });
+
+            document.getElementById('btn-next').addEventListener('click', function () {
+                currentIndex = (currentIndex + 1) % currentList.length;
+                updateCard();
+            });
+
+            document.getElementById('btn-prev').addEventListener('click', function () {
+                currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+                updateCard();
+            });
+
+            document.getElementById('btn-audio').addEventListener('click', function () {
+                const audioPath = currentList[currentIndex].audio;
+                const audio = new Audio(audioPath);
+                audio.play().catch(function () {
+                    alert("Не удалось воспроизвести " + audioPath + ". Проверьте папку audio/");
+                });
+            });
+
+            document.getElementById('tab-learn').addEventListener('click', function () {
+                this.classList.add('active');
+                document.getElementById('tab-test').classList.remove('active');
+                document.getElementById('screen-learn').classList.remove('hidden');
+                document.getElementById('screen-test').classList.add('hidden');
+            });
+
+            document.getElementById('tab-test').addEventListener('click', function () {
+                this.classList.add('active');
+                document.getElementById('tab-learn').classList.remove('active');
+                document.getElementById('screen-learn').classList.add('hidden');
+                document.getElementById('screen-test').classList.remove('hidden');
+                loadTest();
+            });
+
+            document.querySelectorAll('.char-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const input = document.getElementById('user-input');
+                    input.value += this.getAttribute('data-char');
+                    input.focus();
+                });
+            });
+
+            document.getElementById('btn-check').addEventListener('click', function () {
+                const userVal = document.getElementById('user-input').value.trim().toLowerCase().replace(/[!?.,]/g, '');
+                const rawCorrect = currentList[testIndex].chukchi.toLowerCase();
+                const validVariants = rawCorrect.split('/').map(s => s.trim().replace(/[!?.,]/g, ''));
+                const status = document.getElementById('test-status');
+
+                if (userVal !== "" && (validVariants.includes(userVal) || userVal === rawCorrect.replace(/[!?.,]/g, ''))) {
+                    status.style.color = "#15803d";
+                    status.innerText = "✓ Верно! Нымэлӄин!";
+                } else {
+                    status.style.color = "#b91c1c";
+                    status.innerText = "✗ Правильно: " + currentList[testIndex].chukchi;
+                }
+            });
+
+            document.getElementById('btn-next-test').addEventListener('click', function () {
+                testIndex = (testIndex + 1) % currentList.length;
+                loadTest();
+            });
+
+            updateCard();
+        });
+    </script>
+
+</body>
+
+</html>
