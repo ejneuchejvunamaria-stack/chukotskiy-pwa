@@ -11,7 +11,6 @@
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #ffffff;
-            /* <--- ВОТ ЭТА СТРОКА */
             --muted: #64748b;
         }
 
@@ -60,6 +59,7 @@
             border: none;
             border-radius: 8px;
             background: #e2e8f0;
+            color: #0f172a;
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
@@ -78,14 +78,14 @@
             font-size: 14px;
             margin-bottom: 16px;
             background-color: #f8fafc;
-            color: var(--text);
+            color: #0f172a;
             font-weight: 500;
         }
 
         .card {
             text-align: center;
             padding: 20px 14px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
             margin-bottom: 16px;
         }
@@ -104,12 +104,12 @@
             font-size: 26px;
             font-weight: bold;
             margin: 12px 0 8px;
-            color: var(--primary);
+            color: #ffffff;
         }
 
         .word-ru {
             font-size: 18px;
-            color: #334155;
+            color: #ffffff;
             margin-bottom: 20px;
         }
 
@@ -128,8 +128,8 @@
 
         .btn-outline {
             background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
+            color: #ffffff;
+            border: 2px solid #ffffff;
         }
 
         .nav-btns {
@@ -148,9 +148,9 @@
             font-size: 22px;
             font-weight: bold;
             padding: 10px 20px;
-            background: #dbeafe;
-            color: var(--primary);
-            border: 1px solid #93c5fd;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 8px;
             cursor: pointer;
         }
@@ -163,6 +163,7 @@
             border-radius: 8px;
             box-sizing: border-box;
             text-align: center;
+            margin-top: 10px;
         }
 
         .hidden {
@@ -180,58 +181,8 @@
         .footer-note {
             text-align: center;
             font-size: 11px;
-            color: var(--muted);
+            color: #a0aec0;
             margin-top: 12px;
-        }
-
-        /* Делаем заголовки и кнопки белыми для красоты */
-        .header-title,
-        .btn-outline,
-        .card-word {
-            color: #ffffff !important;
-        }
-
-        .btn-outline {
-            border-color: #ffffff !important;
-        }
-
-        /* Исправляем цвета текста в карточке и списке */
-        .card-translation {
-            color: #cccccc !important;
-            /* Светло-серый цвет для перевода */
-        }
-
-        .card-module,
-        .card-counter {
-            color: #a0aec0 !important;
-            /* Светлый цвет для мелкого текста */
-        }
-
-        /* Принудительно делаем большое слово и перевод видимыми */
-        .card-word,
-        #card-chukchi,
-        .chukchi-text {
-            color: #ffffff !important;
-            /* Белый цвет для чукотских слов */
-        }
-
-        /* Убираем черную обводку у кнопки, если она есть */
-        .btn-outline {
-            color: #ffffff !important;
-            border-color: #ffffff !important;
-        }
-
-        /* Жестко фиксируем цвета */
-        #card-ru,
-        .card-ru {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
-
-        select,
-        select option {
-            color: #0f172a !important;
-            background-color: #ffffff !important;
         }
     </style>
 </head>
@@ -424,10 +375,10 @@
                 const status = document.getElementById('test-status');
 
                 if (userVal !== "" && (validVariants.includes(userVal) || userVal === rawCorrect.replace(/[!?.,]/g, ''))) {
-                    status.style.color = "#15803d";
+                    status.style.color = "#4ade80"; /* Ярко-зеленый для темного фона */
                     status.innerText = "✓ Верно! Нымэлӄин!";
                 } else {
-                    status.style.color = "#b91c1c";
+                    status.style.color = "#f87171"; /* Ярко-красный для темного фона */
                     status.innerText = "✗ Правильно: " + currentList[testIndex].chukchi;
                 }
             });
