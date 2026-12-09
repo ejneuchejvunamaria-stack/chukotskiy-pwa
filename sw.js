@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chukotskiy-pwa-v2'; // Поменяли версию на v2
+const CACHE_NAME = 'chukotskiy-pwa-v2'; // Поменяли версию на v3
 
 // Файлы, которые кэшируются сразу при установке
 const ASSETS_TO_CACHE = [
